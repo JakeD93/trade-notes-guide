@@ -57,7 +57,7 @@ const quizzes = {
   ]
 };
 
-const quizStyles = document.createElement('link'); quizStyles.rel = 'stylesheet'; quizStyles.href = 'quiz.css'; document.head.append(quizStyles);
+const quizStyles = document.createElement('link'); quizStyles.rel = 'stylesheet'; quizStyles.href = 'quiz.css?v=2'; document.head.append(quizStyles);
 document.addEventListener('DOMContentLoaded', () => {
   const slug = location.pathname.split('/').pop().replace(/\.html?$/i, '');
   const questions = quizzes[slug];
