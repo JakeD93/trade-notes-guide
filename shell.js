@@ -20,22 +20,32 @@
     menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
     arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
     check:'<path d="m4 12 5 5L20 6"/>'
+    ,game:'<path d="M7 7h10c3 0 4 3 5 9 .5 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.5 1-4-2 1-6 2-9 5-9z"/><path d="M7 10v5m-2.5-2.5h5M16 11h.1m3 2h.1"/>'
   };
   window.BaileyIcon = function(name){return '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.grid)+'</svg>';};
   const icon=window.BaileyIcon, catalog=window.BaileyCatalog;
   const page=(location.pathname.split("/").pop()||"index.html").replace(/\.html$/,"");
-  const names={index:"Overview",progress:"My progress",account:"Account","account-setup":"Account setup",markets:"Markets",videos:"Video library"};
+  const names={index:"Overview",progress:"My progress",account:"Account","account-setup":"Account setup",markets:"Markets",videos:"Video library",arcade:"Fun arcade"};
   catalog.forEach(x=>names[x.id]=x.title);
   const link=(id,label,ic)=>'<a class="side-link'+(page===id?' active':'')+'" href="'+id+'.html"'+(page===id?' aria-current="page"':'')+'>'+icon(ic)+'<span>'+label+'</span></a>';
   const brand='<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M7 25V17m8 8V12m8 13V7m6 18H5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span class="brand-type">Bailey’s<span>Journey to Success</span></span>';
   const side=document.createElement("aside"); side.className="app-sidebar"; side.id="course-nav"; side.setAttribute("aria-label","Course navigation");
+  const games=[["candle-climb","Candle Climb"],["market-maze","Market Maze"],["signal-rhythm","Signal Rhythm"],["portfolio-pairs","Portfolio Pairs"],["range-runner","Range Runner"]];
+  function group(id,label,body,active){
+    let saved=null;try{saved=sessionStorage.getItem("bailey.nav."+id);}catch(e){}
+    return '<details class="side-group" data-group="'+id+'"'+((active||saved==="open")?' open':'')+'><summary>'+label+'<span class="side-chevron" aria-hidden="true">⌄</span></summary><div class="side-group-links">'+body+'</div></details>';
+  }
   side.innerHTML='<a class="app-brand" href="index.html">'+brand+'</a><div class="side-scroll"><div class="side-label">Workspace</div>'+
     link("index","Overview","home")+link("progress","My progress","chart")+
-    '<div class="side-label">Core learning</div>'+catalog.filter(x=>x.group==="core").map(x=>link(x.id,x.title,x.icon)).join("")+
-    '<div class="side-label">Explore</div>'+link("markets","Markets guide","grid")+link("videos","Video library","video")+
-    '<div class="side-label">Market lessons</div>'+catalog.filter(x=>x.group==="market").map(x=>link(x.id,x.title,x.icon)).join("")+
+    group("core","Core learning",catalog.filter(x=>x.group==="core").map(x=>link(x.id,x.title,x.icon)).join(""),catalog.some(x=>x.group==="core"&&x.id===page))+
+    group("explore","Explore",link("markets","Markets guide","grid")+link("videos","Video library","video"),["markets","videos"].includes(page))+
+    group("markets","Market lessons",catalog.filter(x=>x.group==="market").map(x=>link(x.id,x.title,x.icon)).join(""),catalog.some(x=>x.group==="market"&&x.id===page))+
+    group("fun","Fun",link("arcade","Arcade home","game")+games.map(([id,label])=>'<a class="side-link'+(page==="arcade"&&location.hash==="#"+id?' active':'')+'" href="arcade.html#'+id+'">'+icon("game")+'<span>'+label+'</span></a>').join(""),page==="arcade")+
     '</div><div class="side-foot">Study workspace <span>Educational use</span></div>';
   document.body.prepend(side);
+  side.querySelectorAll(".side-group").forEach(d=>d.addEventListener("toggle",()=>{
+    try{sessionStorage.setItem("bailey.nav."+d.dataset.group,d.open?"open":"closed");}catch(e){}
+  }));
   const overlay=document.createElement("button"); overlay.className="nav-overlay"; overlay.setAttribute("aria-label","Close navigation"); overlay.hidden=true; document.body.append(overlay);
   const old=document.querySelector(".wrap > header.top");
   if(old){

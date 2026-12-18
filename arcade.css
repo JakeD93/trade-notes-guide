@@ -1,0 +1,30 @@
+.arcade-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0 38px}
+.arcade-card{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;color:var(--desk-ink);background:#fff;border:1px solid var(--desk-line);border-radius:18px;transition:transform .15s,border-color .15s}
+.arcade-card:hover{transform:translateY(-3px);border-color:#76a189;color:var(--desk-ink)}
+.arcade-card canvas{width:100%;height:auto;display:block;image-rendering:pixelated;background:#172f35}
+.arcade-card-body{padding:17px;display:flex;flex:1;flex-direction:column;align-items:flex-start}
+.arcade-card h2{font-size:23px;margin:4px 0 8px}
+.arcade-card p{font-size:14px;color:var(--desk-muted);margin:0 0 12px}
+.arcade-card .play-label{color:var(--desk-green);font-size:13px;font-weight:800;margin-top:auto}
+.arcade-tag{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--desk-green)}
+.arcade-player{max-width:900px;margin:22px auto 35px}
+.arcade-player>a{font-weight:750;font-size:14px}
+.arcade-player h2{margin:13px 0 4px}
+.arcade-screen{position:relative;overflow:hidden;border:5px solid #24483a;border-radius:16px;background:#112b2b;box-shadow:0 9px 22px #142e2526}
+#game-canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none}
+.game-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#112b2bd9;color:white;padding:12px}
+.game-overlay strong{font-size:clamp(21px,4vw,38px);line-height:1.1;letter-spacing:-.04em}
+.game-overlay p{font-size:clamp(12px,2vw,17px);max-width:440px;margin:8px 0 12px;color:#d9e8dc}
+.game-overlay button,.game-toolbar button,.touch-controls button{font:700 14px inherit;border:1px solid #b9cbbd;border-radius:10px;padding:9px 14px;cursor:pointer;background:white;color:var(--desk-ink)}
+.game-overlay button{background:var(--desk-lime);border:0;padding:10px 20px;font-weight:800}
+.game-toolbar,.game-stats,.game-actions,.touch-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.game-toolbar{justify-content:space-between;margin:14px 0}
+.game-stats span{background:#e4eee2;border-radius:9px;padding:6px 10px;font-size:13px;font-weight:700}
+.game-stats b{margin-left:3px}
+.game-actions button[aria-pressed=true]{background:var(--desk-dark);color:white}
+.touch-controls{justify-content:center;margin:12px 0}
+.touch-controls button{min-width:49px;min-height:45px;touch-action:none;user-select:none}
+.touch-controls button:active{background:var(--desk-lime)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1100px){.arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.arcade-grid{grid-template-columns:1fr}.game-toolbar{align-items:flex-start}.arcade-screen{border-width:3px}}
