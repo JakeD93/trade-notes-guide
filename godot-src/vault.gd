@@ -33,8 +33,8 @@ var next_button: Button
 
 func _ready() -> void:
     add_child(ui)
-    for item in [["←", Vector2(348, 577), Vector2i(-1,0)], ["↑", Vector2(414, 577), Vector2i(0,-1)], ["↓", Vector2(480, 577), Vector2i(0,1)], ["→", Vector2(546, 577), Vector2i(1,0)]]:
-        var button := make_button(item[0], item[1], Vector2(60, 44))
+    for item in [["Left", Vector2(300, 577), Vector2i(-1,0)], ["Up", Vector2(388, 577), Vector2i(0,-1)], ["Down", Vector2(476, 577), Vector2i(0,1)], ["Right", Vector2(564, 577), Vector2i(1,0)]]:
+        var button := make_button(item[0], item[1], Vector2(82, 44))
         button.pressed.connect(step.bind(item[2]))
     var restart := make_button("Restart", Vector2(822, 22), Vector2(112, 42))
     restart.pressed.connect(restart_game)
@@ -128,6 +128,13 @@ func _unhandled_input(event: InputEvent) -> void:
             restart_game()
         elif event.keycode == KEY_ENTER and mode != 0:
             advance()
+        else:
+            var directions := {KEY_LEFT: Vector2i.LEFT, KEY_A: Vector2i.LEFT,
+                KEY_RIGHT: Vector2i.RIGHT, KEY_D: Vector2i.RIGHT,
+                KEY_UP: Vector2i.UP, KEY_W: Vector2i.UP,
+                KEY_DOWN: Vector2i.DOWN, KEY_S: Vector2i.DOWN}
+            if directions.has(event.keycode):
+                step(directions[event.keycode])
 
 func _process(delta: float) -> void:
     elapsed += delta
