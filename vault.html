@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Candle Vault | Bailey's Journey to Success</title>
+  <link rel="stylesheet" href="site.css"><link rel="stylesheet" href="experience.css?v=2">
+  <link rel="stylesheet" href="arcade.css?v=3"><link rel="stylesheet" href="studio.css">
+  <script defer src="catalog.js"></script><script defer src="account-config.js"></script>
+  <script defer src="progress-store.js"></script><script defer src="shell.js?v=5"></script>
+</head><body><div class="wrap">
+  <header class="top"><a class="brand" href="index.html">Bailey's <em>journey to success</em></a></header>
+  <main><div class="eyebrow">Godot arcade</div><h1>Candle Vault</h1>
+    <p class="lead">Explore three vaults, collect every crystal and reach the exit while avoiding red traps.</p>
+    <section class="studio-panel">
+      <div id="vault-launch"><p>The game loads when you’re ready. Use arrow keys, WASD or the on-screen buttons to move.</p>
+        <button id="vault-load" type="button">Load Candle Vault</button></div>
+      <div id="vault-frame"></div>
+      <p class="muted">Built with Godot. Press R to restart and Enter to continue after a round.</p>
+    </section>
+    <p><a href="arcade.html">← Back to the arcade</a></p>
+  </main><footer class="footer">Bailey's journey to success · Original arcade games</footer>
+</div><script>
+document.getElementById("vault-load").addEventListener("click",()=>{
+  const frame=document.createElement("iframe");frame.className="godot-frame";
+  frame.title="Candle Vault Godot game";frame.src="godot-play/index.html";
+  document.getElementById("vault-frame").append(frame);
+  document.getElementById("vault-launch").hidden=true;
+});
+</script></body></html>

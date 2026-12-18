@@ -25,7 +25,7 @@
   window.BaileyIcon = function(name){return '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.grid)+'</svg>';};
   const icon=window.BaileyIcon, catalog=window.BaileyCatalog;
   const page=(location.pathname.split("/").pop()||"index.html").replace(/\.html$/,"");
-  const names={index:"Overview",progress:"My progress",account:"Account","account-setup":"Account setup",markets:"Markets",videos:"Video library",arcade:"Fun arcade"};
+  const names={index:"Overview",progress:"My progress",account:"Account","account-setup":"Account setup",markets:"Markets",videos:"Video library",arcade:"Fun arcade",orbit:"Orbit Run",vault:"Candle Vault"};
   catalog.forEach(x=>names[x.id]=x.title);
   const link=(id,label,ic)=>{
     const active=page===id&&!(id==="arcade"&&location.hash);
@@ -43,7 +43,7 @@
     group("core","Core learning",catalog.filter(x=>x.group==="core").map(x=>link(x.id,x.title,x.icon)).join(""),catalog.some(x=>x.group==="core"&&x.id===page))+
     group("explore","Explore",link("markets","Markets guide","grid")+link("videos","Video library","video"),["markets","videos"].includes(page))+
     group("markets","Market lessons",catalog.filter(x=>x.group==="market").map(x=>link(x.id,x.title,x.icon)).join(""),catalog.some(x=>x.group==="market"&&x.id===page))+
-    group("fun","Fun",link("arcade","Arcade home","game")+games.map(([id,label])=>'<a class="side-link'+(page==="arcade"&&location.hash==="#"+id?' active':'')+'" href="arcade.html#'+id+'">'+icon("game")+'<span>'+label+'</span></a>').join(""),page==="arcade")+
+    group("fun","Fun",link("arcade","Arcade home","game")+games.map(([id,label])=>'<a class="side-link'+(page==="arcade"&&location.hash==="#"+id?' active':'')+'" href="arcade.html#'+id+'">'+icon("game")+'<span>'+label+'</span></a>').join("")+link("orbit","Orbit Run","game")+link("vault","Candle Vault","game"),["arcade","orbit","vault"].includes(page))+
     '</div><div class="side-foot">Study workspace <span>Educational use</span></div>';
   document.body.prepend(side);
   side.querySelectorAll(".side-group").forEach(d=>d.addEventListener("toggle",()=>{

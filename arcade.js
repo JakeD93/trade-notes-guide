@@ -159,6 +159,7 @@
   function route(){
     cancelAnimationFrame(raf);stopAudio();keys.clear();hideShop();const id=location.hash.slice(1);game=games.find(g=>g.id===id)||null;
     lib.hidden=!!game;player.hidden=!game;lib.style.display=game?"none":"";
+    $("studio-games").hidden=!!game;
     document.querySelectorAll(".side-group-links a[href^='arcade.html#']").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="arcade.html#"+id));
     document.querySelectorAll(".side-group-links a[href='arcade.html']").forEach(a=>{a.classList.toggle("active",!game);if(game)a.removeAttribute("aria-current");else a.setAttribute("aria-current","page");});
     if(!game){state="ready";return;}

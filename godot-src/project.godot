@@ -1,0 +1,15 @@
+config_version=5
+
+[application]
+config/name="Candle Vault"
+run/main_scene="res://vault.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=640
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.055, 0.13, 0.17, 1)
