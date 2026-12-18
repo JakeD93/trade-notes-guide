@@ -218,7 +218,8 @@
   function makeControls(){
     controls.innerHTML="";
     const list=game.id==="signal-rhythm"?[["lane0","D"],["lane1","F"],["lane2","J"],["lane3","K"]]:
-      game.id==="range-runner"?[["jump","Jump"]]:[["left","←"],["up","↑"],["down","↓"],["right","→"],...(game.id==="market-maze"?[]:[["jump",game.id==="portfolio-pairs"?"Flip":"Jump"]])];
+      game.id==="range-runner"?[["jump","Jump"]]:game.id==="candle-climb"?[["left","←"],["right","→"],["jump","Jump"]]:
+      [["left","←"],["up","↑"],["down","↓"],["right","→"],...(game.id==="market-maze"?[]:[["jump","Flip"]])];
     list.forEach(([a,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-label",a);
       b.addEventListener("pointerdown",e=>{e.preventDefault();b.setPointerCapture(e.pointerId);action(a,true);});
       ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>action(a,false)));
@@ -228,6 +229,10 @@
     cancelAnimationFrame(raf);keys.clear();const id=location.hash.slice(1);game=games.find(g=>g.id===id)||null;
     lib.hidden=!!game;player.hidden=!game;lib.style.display=game?"none":"";
     document.querySelectorAll(".side-group-links a[href^='arcade.html#']").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="arcade.html#"+id));
+    document.querySelectorAll(".side-group-links a[href='arcade.html']").forEach(a=>{
+      a.classList.toggle("active",!game);
+      if(game)a.removeAttribute("aria-current");else a.setAttribute("aria-current","page");
+    });
     if(!game){state="ready";return;}
     best=readBest(game.id);state="ready";$("game-title").textContent=game.name;$("game-help").textContent=game.help;
     canvas.setAttribute("aria-label",game.name+" game display");init();makeControls();draw();status("Ready");
