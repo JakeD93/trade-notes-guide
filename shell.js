@@ -27,7 +27,7 @@
   const names={index:"Overview",progress:"My progress",account:"Account","account-setup":"Account setup",markets:"Markets",videos:"Video library"};
   catalog.forEach(x=>names[x.id]=x.title);
   const link=(id,label,ic)=>'<a class="side-link'+(page===id?' active':'')+'" href="'+id+'.html"'+(page===id?' aria-current="page"':'')+'>'+icon(ic)+'<span>'+label+'</span></a>';
-  const brand='<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M7 25V17m8 8V12m8 13V7m6 18H5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span class="brand-type">Bailey<span>Learning desk</span></span>';
+  const brand='<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M7 25V17m8 8V12m8 13V7m6 18H5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span class="brand-type">Bailey’s<span>Journey to Success</span></span>';
   const side=document.createElement("aside"); side.className="app-sidebar"; side.id="course-nav"; side.setAttribute("aria-label","Course navigation");
   side.innerHTML='<a class="app-brand" href="index.html">'+brand+'</a><div class="side-scroll"><div class="side-label">Workspace</div>'+
     link("index","Overview","home")+link("progress","My progress","chart")+

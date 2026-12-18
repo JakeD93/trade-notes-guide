@@ -26,14 +26,16 @@
       const opts=document.createElement("div");opts.className="quiz-options";opts.setAttribute("role","group");opts.setAttribute("aria-label","Question answers");body.append(opts);
       const feedback=document.createElement("div");feedback.className="quiz-feedback";feedback.hidden=true;feedback.setAttribute("aria-live","polite");body.append(feedback);
       const actions=document.createElement("div");actions.className="quiz-actions";body.append(actions);
-      const buttons=options.map((option,i)=>{
-        const b=document.createElement("button");b.type="button";b.className="quiz-option";b.textContent=String.fromCharCode(65+i)+". "+option;
+      const choices=options.map((text,index)=>({text,index}));
+      for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]];}
+      const buttons=choices.map((choice,i)=>{
+        const b=document.createElement("button");b.type="button";b.className="quiz-option";b.textContent=String.fromCharCode(65+i)+". "+choice.text;
         b.addEventListener("click",()=>{
           state.attempts++;feedback.hidden=false;feedback.replaceChildren();actions.replaceChildren();
           const heading=document.createElement("strong");heading.className="quiz-feedback-title";
           const reason=document.createElement("p");feedback.append(heading,reason);
           const action=document.createElement("button");action.type="button";
-          if(i===answer){
+          if(choice.index===answer){
             if(state.misses===0)state.firstTry++;
             state.position++;state.misses=0;if(state.position===questions.length)state.completedAt=new Date().toISOString();
             if(!replay)app.save(slug,state);
