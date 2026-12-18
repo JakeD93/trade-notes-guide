@@ -60,6 +60,17 @@
   const modes=window.BaileyArcadeModes({ctx,fill,text,hero,token,sky,sprite,backdrop,points,tone,piano,soundOn:()=>sound,announce,clamp});
   function preview(c,g,index){
     const a=c.getContext("2d"),colors=[["#263957","#d58472"],["#173b38","#5c9b8a"],["#29254d","#8975cb"],["#253e50","#5793a7"],["#403451","#b17a99"]][index];
+    if(index===1&&artwork.ready("sprites")){
+      const rows=["1111111111111111","1000001000000001","1011101011110101","1010000010000101","1010111110111101","1000100000000001","1110101111101101","1000001000000001","1111111111111111"];
+      rows.forEach((row,y)=>[...row].forEach((v,x)=>{
+        const px=x*20,py=y*20;
+        a.fillStyle=v==="1"?"#345f53":"#23433c";a.fillRect(px,py,20,20);
+        a.fillStyle=v==="1"?"#639582":"#34594e";a.fillRect(px+2,py+2,16,v==="1"?3:1);
+        a.fillStyle=v==="1"?"#24483e":"#1e3932";a.fillRect(px+2,py+17,16,2);
+      }));
+      artwork.sprite(a,0,13,34,38);artwork.sprite(a,15,89,66,24);artwork.sprite(a,15,207,126,24);
+      a.fillStyle="#c6ed83";a.fillRect(283,145,13,13);return;
+    }
     if([0,2,4].includes(index)&&artwork.backdrop(a,["city","","concert","","canyon"][index],0,320,180)){
       if(index!==2)artwork.sprite(a,1,125,91,58);
       return;
