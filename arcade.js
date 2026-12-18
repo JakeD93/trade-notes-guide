@@ -8,6 +8,7 @@
     {id:"range-runner",name:"Range Runner",genre:"Arcade runner",desc:"Race through faster rounds and grab power-ups to survive.",help:"Jump with Space, W or ↑. Collect S for shield, T for slow time and J for a double jump."}
   ];
   const $=id=>document.getElementById(id),lib=$("arcade-library"),player=$("arcade-player"),canvas=$("game-canvas"),ctx=canvas.getContext("2d");
+  const artwork=window.BaileyArcadeArt;
   const keys=new Set(),controls=$("touch-controls"),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   let game=null,mode=null,model=null,state="ready",score=0,best=0,sound=false,rhythmSound=true,audio=null,verb=null,voices=new Set(),last=0,raf=0;
   const fill=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));};
@@ -43,26 +44,48 @@
   function tone(freq=440,duration=.07){if(sound)piano(69+12*Math.log2(freq/440),0,Math.max(.12,duration*2),.045);}
   function stopAudio(){for(const o of voices){try{o.stop();}catch(e){}}voices.clear();}
   function sky(colors,offset=0){
+    if(artwork.backdrop(ctx,colors[0]==="#403451"?"canyon":"city",offset))return;
     fill(0,0,640,360,colors[0]);for(let i=0;i<28;i++){let x=((i*83+31-offset*.12)%680+680)%680;fill(x,18+(i*47)%155,2+i%2,2,"#ffffff66");}
     fill(0,213,640,147,colors[1]);
     for(let i=0;i<24;i++){let x=((i*38-offset*.24)%760+760)%760-45,h=24+(i*37)%74;
       fill(x,214-h,29,h,colors[0]);for(let y=220-h;y<204;y+=12)for(let xx=5;xx<25;xx+=10)fill(x+xx,y,4,5,colors[1]);}
   }
-  function token(x,y){fill(x-5,y-8,10,16,"#f4cd70");fill(x-8,y-5,16,10,"#f4cd70");fill(x-2,y-5,4,10,"#fff4b9");}
-  function hero(x,y,c="#b5ec88"){fill(x+4,y,16,5,c);fill(x,y+5,23,15,c);fill(x+3,y+8,17,8,"#e8f3d8");fill(x+12,y+9,3,4,"#20352e");fill(x+3,y+20,7,5,"#213b36");fill(x+14,y+20,7,5,"#213b36");}
-  const modes=window.BaileyArcadeModes({ctx,fill,text,hero,token,sky,points,tone,piano,soundOn:()=>sound,announce,clamp});
+  function token(x,y){if(artwork.sprite(ctx,15,x-17,y-17,34))return;fill(x-5,y-8,10,16,"#f4cd70");fill(x-8,y-5,16,10,"#f4cd70");fill(x-2,y-5,4,10,"#fff4b9");}
+  function hero(x,y,c="#b5ec88",pose=0){
+    if(artwork.sprite(ctx,pose,x-12,y-16,48))return;
+    fill(x+4,y,16,5,c);fill(x,y+5,23,15,c);fill(x+3,y+8,17,8,"#e8f3d8");fill(x+12,y+9,3,4,"#20352e");fill(x+3,y+20,7,5,"#213b36");fill(x+14,y+20,7,5,"#213b36");
+  }
+  const sprite=(i,x,y,w,h=w)=>artwork.sprite(ctx,i,x,y,w,h);
+  const backdrop=(name,offset=0)=>artwork.backdrop(ctx,name,offset);
+  const modes=window.BaileyArcadeModes({ctx,fill,text,hero,token,sky,sprite,backdrop,points,tone,piano,soundOn:()=>sound,announce,clamp});
   function preview(c,g,index){
     const a=c.getContext("2d"),colors=[["#263957","#d58472"],["#173b38","#5c9b8a"],["#29254d","#8975cb"],["#253e50","#5793a7"],["#403451","#b17a99"]][index];
+    if([0,2,4].includes(index)&&artwork.backdrop(a,["city","","concert","","canyon"][index],0,320,180)){
+      if(index!==2)artwork.sprite(a,1,125,91,58);
+      return;
+    }
+    if(index===3&&artwork.ready("sprites")){
+      a.fillStyle="#253e50";a.fillRect(0,0,320,180);
+      for(let y=0;y<2;y++)for(let x=0;x<4;x++){
+        a.fillStyle="#315467";a.fillRect(12+x*76,12+y*84,64,70);
+        artwork.sprite(a,4+y*4+x,18+x*76,16+y*84,52);
+      }return;
+    }
     const f=(x,y,w,h,col)=>{a.fillStyle=col;a.fillRect(x,y,w,h);};f(0,0,320,180,colors[0]);
     if(index===1){for(let y=0;y<9;y++)for(let x=0;x<16;x++)if(x%3===0||y%3===0)f(x*20,y*20,18,18,colors[1]);f(25,24,12,12,"#f4c76e");}
     else if(index===2){for(let i=0;i<4;i++){f(40+i*62,0,2,180,colors[1]);for(let j=0;j<3;j++)f(45+i*62,20+((i*23+j*43)%135),45,8,"#ffce76");}f(25,150,270,3,"#fff");}
     else if(index===3){for(let y=0;y<2;y++)for(let x=0;x<4;x++){f(15+x*76,12+y*84,64,70,colors[1]);f(35+x*76,32+y*84,22,25,"#d6e98a");}}
     else {f(0,110,320,70,colors[1]);for(let i=0;i<8;i++)f(i*44,80-(i*13)%35,30,40+(i*13)%35,colors[0]);for(let i=0;i<4;i++)f(10+i*85,135-i%2*18,60,8,"#b5ec88");f(35,118,15,20,"#e9f6d9");}
   }
+  const covers=[];
   games.forEach((g,i)=>{
     const a=document.createElement("a");a.className="arcade-card";a.href="#"+g.id;
-    const art=document.createElement("canvas");art.width=320;art.height=180;art.setAttribute("aria-hidden","true");preview(art,g,i);
+    const art=document.createElement("canvas");art.width=320;art.height=180;art.setAttribute("aria-hidden","true");covers.push(art);preview(art,g,i);
     const body=document.createElement("div");body.className="arcade-card-body";body.innerHTML='<span class="arcade-tag">'+g.genre+'</span><h2>'+g.name+'</h2><p>'+g.desc+'</p><span class="play-label">Play game →</span>';a.append(art,body);lib.append(a);
+  });
+  document.addEventListener("bailey:art-ready",()=>{
+    covers.forEach((c,i)=>preview(c,games[i],i));
+    if(game&&mode&&model)mode.draw(model);
   });
   function status(s){$("game-status").textContent=s;}
   function overlay(title,desc,button){$("overlay-title").textContent=title;$("overlay-text").textContent=desc;$("game-start").textContent=button;$("game-overlay").hidden=false;}
