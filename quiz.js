@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const section = document.createElement('section');
   section.className = 'quiz'; section.id = 'mastery-check'; section.tabIndex = -1;
   section.setAttribute('aria-labelledby', 'quiz-title');
-  section.innerHTML = '<div class="quiz-header"><div><div class="eyebrow">Lesson mastery check</div><h2 id="quiz-title">Hard questions. A perfect pass.</h2><p class="quiz-rules">Pass score: 100%. Work through all six questions. A wrong answer gives you a hint and another try; after two misses, you can review the explanation and mark the concept mastered. No timer and no limit on retries.</p></div><div class="quiz-count" aria-live="polite"></div></div><div class="quiz-progress" aria-hidden="true"><span></span></div><div class="quiz-body"></div>';
+  section.innerHTML = '<div class="quiz-header"><div><div class="eyebrow">Lesson mastery check</div><h2 id="quiz-title">Hard questions. A perfect pass.</h2><p class="quiz-rules">Pass score: 100%. Each answer shows why it is right or wrong. Retry as often as you need; after two misses, you can review the explanation and mark the concept mastered. No timer.</p></div><div class="quiz-count" aria-live="polite"></div></div><div class="quiz-progress" aria-hidden="true"><span></span></div><div class="quiz-body"></div>';
   main.append(section);
   const count = section.querySelector('.quiz-count'), bar = section.querySelector('.quiz-progress span'), body = section.querySelector('.quiz-body');
   let index = 0, mastered = 0, attempts = 0;
@@ -87,7 +87,62 @@ document.addEventListener('DOMContentLoaded', () => {
     const opts = document.createElement('div'); opts.className = 'quiz-options'; opts.setAttribute('role', 'group'); opts.setAttribute('aria-label', `Question ${index + 1} answers`); body.append(opts);
     const feedback = document.createElement('div'); feedback.className = 'quiz-feedback'; feedback.hidden = true; feedback.setAttribute('aria-live', 'polite'); body.append(feedback);
     const actions = document.createElement('div'); actions.className = 'quiz-actions'; body.append(actions);
-    const buttons = options.map((option, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'quiz-option'; b.textContent = `${String.fromCharCode(65+i)}. ${option}`; b.addEventListener('click', () => { if (b.disabled) return; feedback.hidden = false; if (i === answer) { feedback.className = 'quiz-feedback'; feedback.textContent = `Correct. ${explanation}`; buttons.forEach(x => x.disabled = true); const next = document.createElement('button'); next.type = 'button'; next.textContent = index === questions.length - 1 ? 'See my result' : 'Next question'; next.addEventListener('click', finishOne); actions.replaceChildren(next); } else { attempts++; feedback.className = 'quiz-feedback wrong'; feedback.textContent = attempts < 2 ? `Not yet. Hint: ${hint} Try another answer.` : `Not yet. Hint: ${hint} The correct answer is ${String.fromCharCode(65+answer)}. ${explanation} Choose again, or mark this concept mastered after reviewing.`; if (attempts >= 2 && !actions.querySelector('.quiz-master')) { const masteredBtn = document.createElement('button'); masteredBtn.type = 'button'; masteredBtn.className = 'quiz-master'; masteredBtn.textContent = 'I understand — count as mastered'; masteredBtn.addEventListener('click', finishOne); actions.append(masteredBtn); } } }); opts.append(b); return b; });
+    const buttons = options.map((option, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'quiz-option';
+      b.textContent = `${String.fromCharCode(65+i)}. ${option}`;
+      b.addEventListener('click', () => {
+        if (b.disabled) return;
+        feedback.hidden = false;
+        feedback.replaceChildren();
+        actions.replaceChildren();
+        const title = document.createElement('strong');
+        title.className = 'quiz-feedback-title';
+        const reason = document.createElement('p');
+        if (i === answer) {
+          feedback.className = 'quiz-feedback correct';
+          title.textContent = 'Well done!';
+          reason.textContent = explanation;
+          buttons.forEach(x => x.disabled = true);
+          feedback.append(title, reason);
+          const next = document.createElement('button');
+          next.type = 'button';
+          next.textContent = 'Well done';
+          next.setAttribute('aria-label', index === questions.length - 1 ? 'Well done. See my result.' : 'Well done. Continue to the next question.');
+          next.addEventListener('click', finishOne);
+          actions.append(next);
+        } else {
+          attempts++;
+          feedback.className = 'quiz-feedback wrong';
+          title.textContent = 'Wrong, try again.';
+          reason.textContent = `${attempts === 1 ? `Hint: ${hint} ` : ''}The correct answer is ${String.fromCharCode(65+answer)}. ${explanation}`;
+          feedback.append(title, reason);
+          const retry = document.createElement('button');
+          retry.type = 'button';
+          retry.className = 'quiz-retry';
+          retry.textContent = 'I am dumb';
+          retry.setAttribute('aria-label', 'Try this question again.');
+          retry.addEventListener('click', () => {
+            feedback.hidden = true;
+            actions.replaceChildren();
+            const available = buttons.find(x => !x.disabled);
+            if (available) available.focus();
+          });
+          actions.append(retry);
+          if (attempts >= 2) {
+            const masteredBtn = document.createElement('button');
+            masteredBtn.type = 'button';
+            masteredBtn.className = 'quiz-master';
+            masteredBtn.textContent = 'I understand — count as mastered';
+            masteredBtn.addEventListener('click', finishOne);
+            actions.append(masteredBtn);
+          }
+        }
+      });
+      opts.append(b);
+      return b;
+    });
     updateProgress();
   }
   updateProgress(); render();
