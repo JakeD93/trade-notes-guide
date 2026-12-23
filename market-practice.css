@@ -6,6 +6,9 @@
 .practice-panel input,.practice-panel select{border:1px solid #b6c9bb;border-radius:9px;padding:9px 11px;background:#fff;color:#18392c;font:inherit;min-width:0}
 .tradingview-widget-container{height:clamp(350px,48vw,560px);width:100%;background:#f4f7f3;border:1px solid #d5dfd4;border-radius:12px;overflow:hidden}
 .tradingview-widget-container__widget{height:calc(100% - 29px);width:100%}
+.chart-frame{height:clamp(350px,48vw,560px);width:100%}
+.chart-frame .tradingview-widget-container{height:100%;width:100%}
+.chart-frame iframe{display:block;width:100%!important;height:calc(100% - 29px)!important;border:0}
 .tv-credit{height:29px;padding:3px 10px;font-size:12px;color:#52665a}
 .practice-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .practice-columns .practice-panel{margin:0}
