@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Market practice | Bailey's Journey to Success</title>
+  <link rel="stylesheet" href="site.css"><link rel="stylesheet" href="experience.css?v=2">
+  <link rel="stylesheet" href="market-practice.css">
+  <script defer src="catalog.js"></script><script defer src="account-config.js"></script>
+  <script defer src="progress-store.js"></script><script defer src="shell.js?v=6"></script>
+  <script defer src="market-practice.js"></script>
+</head><body><div class="wrap">
+  <header class="top"><a class="brand" href="index.html">Bailey's <em>journey to success</em></a></header>
+  <main><div class="eyebrow">Practice desk</div><h1>Market practice</h1>
+    <p class="lead">Watch a market chart and practise with virtual money. Every order stays in this browser.</p>
+    <div class="practice-notice"><strong>Practice only</strong><span>Chart prices may be delayed or unavailable. Enter the price you see on the chart to simulate a fill. Prices do not transfer automatically.</span></div>
+    <section class="practice-panel">
+      <div class="practice-heading"><div><div class="eyebrow">Market chart</div><h2>Watch the market</h2></div>
+        <label>Instrument <select id="practice-symbol"></select></label></div>
+      <div id="tv-chart" class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <div class="tv-credit">Chart by <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView</a></div>
+      </div>
+      <p class="practice-muted">If the chart cannot load, <a id="chart-link" target="_blank" rel="noopener noreferrer">open this instrument on TradingView</a>.</p>
+    </section>
+    <div class="practice-columns">
+      <section class="practice-panel">
+        <div class="eyebrow">Virtual account</div><h2>Account overview</h2>
+        <div class="practice-metrics">
+          <div><span>Equity</span><strong id="equity">$100,000.00</strong></div>
+          <div><span>Cash</span><strong id="cash">$100,000.00</strong></div>
+          <div><span>Total P&amp;L</span><strong id="pnl">$0.00</strong></div>
+        </div>
+        <p class="practice-muted">Equity uses your last entered prices. Update prices for open positions to refresh their value.</p>
+      </section>
+      <section class="practice-panel">
+        <div class="eyebrow">Paper order</div><h2>Simulate a trade</h2>
+        <form id="order-form">
+          <label>Chart price in USD <input id="quote" type="number" min="0.00000001" max="1000000000" step="any" required placeholder="Enter chart price"></label>
+          <label>Quantity <input id="quantity" type="number" min="0.00000001" max="1000000000" step="any" required placeholder="e.g. 1"></label>
+          <div class="order-buttons"><button type="submit" name="side" value="buy">Paper buy</button><button type="submit" name="side" value="sell">Paper sell</button></div>
+          <button type="button" id="mark-price" class="secondary-button">Update valuation only</button>
+        </form>
+        <p class="practice-muted">Simulated fee 0.1% per order. Long positions and fractional quantities are allowed.</p>
+        <p id="order-status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <section class="practice-panel"><h2>Open positions</h2><div class="table-wrap"><table><thead><tr><th>Instrument</th><th>Quantity</th><th>Avg. cost</th><th>Last price</th><th>Price updated</th><th>Unrealised P&amp;L</th></tr></thead><tbody id="positions"></tbody></table></div></section>
+    <section class="practice-panel"><div class="practice-heading"><h2>Order history</h2><button type="button" class="secondary-button" id="reset-account">Reset practice account</button></div>
+      <div id="reset-confirm" hidden><p>Clear this browser’s practice trades and restore $100,000?</p><button type="button" id="reset-yes">Clear and reset</button> <button type="button" class="secondary-button" id="reset-no">Cancel</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Time</th><th>Instrument</th><th>Side</th><th>Quantity</th><th>Price</th><th>Fee</th></tr></thead><tbody id="history"></tbody></table></div>
+    </section>
+  </main><footer class="footer">Bailey's journey to success · Educational use</footer>
+</div></body></html>

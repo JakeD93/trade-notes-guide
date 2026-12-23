@@ -1,0 +1,25 @@
+.practice-notice{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;background:#e5f1d9;border:1px solid #c3d7b6;border-radius:14px;padding:13px 17px;margin:16px 0;color:#244333;font-size:14px}
+.practice-panel{background:#fff;border:1px solid var(--desk-line,#d5dfd4);border-radius:18px;padding:clamp(15px,2vw,24px);margin:16px 0;min-width:0}
+.practice-panel h2{margin:3px 0 12px;font-size:clamp(20px,2.5vw,27px)}
+.practice-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.practice-panel label{display:flex;flex-direction:column;gap:4px;color:#294638;font-size:14px;font-weight:700}
+.practice-panel input,.practice-panel select{border:1px solid #b6c9bb;border-radius:9px;padding:9px 11px;background:#fff;color:#18392c;font:inherit;min-width:0}
+.tradingview-widget-container{height:clamp(350px,48vw,560px);width:100%;background:#f4f7f3;border:1px solid #d5dfd4;border-radius:12px;overflow:hidden}
+.tradingview-widget-container__widget{height:calc(100% - 29px);width:100%}
+.tv-credit{height:29px;padding:3px 10px;font-size:12px;color:#52665a}
+.practice-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.practice-columns .practice-panel{margin:0}
+.practice-metrics{display:grid;gap:8px}
+.practice-metrics div{display:flex;justify-content:space-between;gap:8px;padding:10px;background:#edf4e9;border-radius:10px;flex-wrap:wrap}
+.practice-metrics span,.practice-muted{font-size:13px;color:#52675a}
+.practice-metrics strong{font-size:19px;color:#17392d}
+#order-form{display:grid;gap:10px}.order-buttons{display:flex;gap:8px}
+.practice-panel button{border:1px solid #a9c1b0;border-radius:9px;padding:9px 13px;background:#24483a;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.practice-panel .secondary-button{background:#f2f7ef;color:#24483a}
+.order-buttons button{flex:1}.practice-panel button:hover{filter:brightness(1.1)}
+#order-status{min-height:1.5em;margin:4px 0;color:#315742;font-size:14px}
+.table-wrap{overflow-x:auto}.practice-panel table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;white-space:nowrap}
+.practice-panel th,.practice-panel td{padding:10px;border-bottom:1px solid #e0e9df}
+.practice-panel th{color:#506958;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.positive{color:#237144!important}.negative{color:#a23d35!important}
+@media(max-width:1050px){.practice-columns{grid-template-columns:1fr}.practice-columns .practice-panel{margin:0}}
